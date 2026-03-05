@@ -1,0 +1,62 @@
+-- 1. Create the Database
+CREATE DATABASE CollegeClubMembershipManagement;
+USE CollegeClubMembershipManagement;
+
+-- 2. Create Student Table
+CREATE TABLE Student (
+    StudentID INT PRIMARY KEY,
+    StudentName VARCHAR(100) NOT NULL,
+    Email VARCHAR(100) UNIQUE NOT NULL
+);
+
+-- 3. Create Club Table
+CREATE TABLE Club (
+    ClubID VARCHAR(10) PRIMARY KEY,
+    ClubName VARCHAR(100) NOT NULL,
+    ClubRoom VARCHAR(50),
+    ClubMentor VARCHAR(100)
+);
+
+-- 4. Create Membership Table
+CREATE TABLE Membership (
+    MembershipID VARCHAR(10) PRIMARY KEY,
+    StudentID INT,
+    ClubID VARCHAR(10),
+    JoinDate DATE,
+    -- Establishing Relationships
+    CONSTRAINT fk_student FOREIGN KEY (StudentID) 
+        REFERENCES Student(StudentID) ON DELETE CASCADE,
+    CONSTRAINT fk_club FOREIGN KEY (ClubID) 
+        REFERENCES Club(ClubID) ON DELETE CASCADE
+);
+
+-- 5. Insert Data into Student Table
+INSERT INTO Student (StudentID, StudentName, Email) VALUES
+(1, 'Asha', 'asha@gmail.com'),
+(2, 'Bikash', 'bikash@gmail.com'),
+(3, 'Nisha', 'nisha@gmail.com'),
+(4, 'Rohan', 'rohan@gmail.com'),
+(5, 'Suman', 'suman@gmail.com'),
+(6, 'Pooja', 'pooja@gmail.com'),
+(7, 'Aman', 'aman@gmail.com');
+
+-- 6. Insert Data into Club Table
+INSERT INTO Club (ClubID, ClubName, ClubRoom, ClubMentor) VALUES
+('C01', 'Music Club', 'R101', 'Mr. Raman'),
+('C02', 'Sports Club', 'R202', 'Ms. Sita'),
+('C03', 'Drama Club', 'R303', 'Mr. Kiran'),
+('C04', 'Coding Club', 'Lab1', 'Mr. Anil');
+
+-- 7. Insert Data into Membership Table
+-- Note: Date format in MySQL is YYYY-MM-DD
+INSERT INTO Membership (MembershipID, StudentID, ClubID, JoinDate) VALUES
+('M01', 1, 'C01', '2024-10-01'),
+('M02', 2, 'C02', '2024-12-01'),
+('M03', 1, 'C02', '2024-01-15'),
+('M04', 3, 'C01', '2024-01-20'),
+('M05', 4, 'C03', '2024-01-18'),
+('M06', 5, 'C01', '2024-01-22'),
+('M07', 2, 'C03', '2024-01-25'),
+('M08', 6, 'C02', '2024-01-27'),
+('M09', 3, 'C04', '2024-01-28'),
+('M10', 7, 'C04', '2024-01-30');
